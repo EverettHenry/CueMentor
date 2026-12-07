@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+app_results/
+app_uploads/
+outputs*/
+.DS_Store
+test_images/*
+!test_images/photo_0[1-6].jpg
