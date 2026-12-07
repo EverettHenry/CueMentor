@@ -74,19 +74,18 @@ The tests use an authorized pool-table photo and temporary output directories. T
 
 1. Start CueMentor using the run command above and open [http://127.0.0.1:5000](http://127.0.0.1:5000).
 2. Click **Choose File** and select [`test_images/photo_02.jpg`](test_images/photo_02.jpg) from your local checkout. Select **Open** and click **Analyze**.
-3. Compare the detected ball markers with the photo. When CueMentor finds a shot, check that the overlay points at the intended target. If no shot is available, check the explanation on the results page.
-
-   ![Recommended shot with the group selector and shot path overlay](docs/testing/recommended-shot.webp)
-
-4. In **Table setup**, select a pocket, click its center on the photo, and click **Apply table setup**. Check that the pocket marker stays where you placed it and that the shot analysis refreshes.
+3. In **Table setup**, select a pocket, click its center on the photo, and click **Apply table setup**. Check that the pocket marker stays where you placed it and that the shot analysis refreshes.
 
    ![Table setup showing the detected rail outline and six pocket markers](docs/testing/table-setup.webp)
 
-5. In **Detected balls**, correct an incorrect label or add a missed ball by clicking its position on the photo. Check that the ball list and recommendation update.
+4. In **Detected balls**, compare the markers with the photo. Correct an incorrect label or add a missed ball by clicking its position. Check that the ball list and recommendation update.
 
    ![Detected balls with editable group and label fields](docs/testing/detected-balls.webp)
 
-6. Repeat with the other [test photos](test_images), `photo_01.jpg` and `photo_03.jpg` through `photo_06.jpg`. On the results page, switch to **Solids** or **Stripes** and click **Update group** to see how the recommendation changes without uploading the photo again. Compare detections against each photo to spot missed balls, incorrect labels, or misplaced pockets.
+5. Repeat with the other [test photos](test_images), `photo_01.jpg` and `photo_03.jpg` through `photo_06.jpg`. Compare detections against each photo to spot missed balls, incorrect labels, or misplaced pockets.
+6. Review **Recommended shot**. If CueMentor finds a shot, check that the overlay points at the intended target. If no shot is available, read the explanation on the results page. Switch to **Solids** or **Stripes** and click **Update group** to test how the recommendation responds without uploading the photo again.
+
+   ![Recommended shot with the group selector and shot path overlay](docs/testing/recommended-shot.webp)
 
 ## Sample data
 
