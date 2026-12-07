@@ -96,7 +96,3 @@ The six photos in `test_images/` are real pool-table photos authorized for inclu
 - Automatic table geometry and pocket positions can be inaccurate, especially in angled or obstructed photos. Use **Table setup** to enter the table dimensions and place the rail corners and pockets manually.
 - Ball detection may miss balls or give them incorrect labels. Add missed balls and edit their group or label in the web interface. Correct the cue ball and your group before relying on the recommendation.
 - CueMentor supports 8-ball. Shot difficulty and projected safety positions use simplified geometry and do not model spin or cushion rebounds.
-
-## Repository
-
-[EverettHenry/CueMentor on GitHub](https://github.com/EverettHenry/CueMentor)
