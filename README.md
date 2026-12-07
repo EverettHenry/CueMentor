@@ -68,7 +68,16 @@ Windows:      .venv\Scripts\python.exe -m unittest discover -s tests -v
 macOS/Linux:  .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The tests use an authorized pool-table photo and temporary output directories. They exercise Flask photo analysis, table and ball edits, and the use of corrected pocket positions in recommendations. For a manual check, upload the bundled sample and apply a pocket correction in the browser.
+The tests use an authorized pool-table photo and temporary output directories. They exercise Flask photo analysis, table and ball edits, and the use of corrected pocket positions in recommendations.
+
+### Manual testing with the bundled photos
+
+1. Start CueMentor using the run command above and open [http://127.0.0.1:5000](http://127.0.0.1:5000).
+2. Click **Choose File** and select [`test_images/photo_02.jpg`](test_images/photo_02.jpg) from your local checkout. Select **Open** and click **Analyze**.
+3. Compare the detected ball markers with the photo. When CueMentor finds a shot, check that the overlay points at the intended target. If no shot is available, check the explanation on the results page.
+4. In **Table setup**, select a pocket, click its center on the photo, and click **Apply table setup**. Check that the pocket marker stays where you placed it and that the shot analysis refreshes.
+5. In **Detected balls**, correct an incorrect label or add a missed ball by clicking its position on the photo. Check that the ball list and recommendation update.
+6. Repeat with the other [test photos](test_images), `photo_01.jpg` and `photo_03.jpg` through `photo_06.jpg`. Try **Solids** or **Stripes** to see how the selected group affects the recommendation. Compare detections against each photo to spot missed balls, incorrect labels, or misplaced pockets.
 
 ## Sample data
 
