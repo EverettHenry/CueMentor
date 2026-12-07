@@ -53,7 +53,7 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Press Ctrl+C in the termina
 ## Use and configure the app
 
 1. Upload [a bundled test photo](test_images/photo_02.jpg) or a photo you have permission to use. For a real table, include the entire playing surface and take the photo from near the midpoint of a long rail.
-2. Select **Open**, **Solids**, or **Stripes** and click **Analyze**.
+2. Select **Open**, **Solids**, or **Stripes** and click **Analyze**. To switch groups after analyzing, use **Your group** under **Recommended shot** and click **Update group**. CueMentor recalculates the shot with your existing table and ball edits.
 3. In **Table setup**, enter the inside rail-to-rail measurements in inches as seen in the photo. Select a rail corner or pocket and click its actual location on the photo to reposition it. Click **Apply table setup** to recalculate the shot.
 4. In **Detected balls**, click the photo to add a missed ball, use the row controls to correct a ball’s label or group, or click its marker’s × to remove a false detection.
 
@@ -77,7 +77,7 @@ The tests use an authorized pool-table photo and temporary output directories. T
 3. Compare the detected ball markers with the photo. When CueMentor finds a shot, check that the overlay points at the intended target. If no shot is available, check the explanation on the results page.
 4. In **Table setup**, select a pocket, click its center on the photo, and click **Apply table setup**. Check that the pocket marker stays where you placed it and that the shot analysis refreshes.
 5. In **Detected balls**, correct an incorrect label or add a missed ball by clicking its position on the photo. Check that the ball list and recommendation update.
-6. Repeat with the other [test photos](test_images), `photo_01.jpg` and `photo_03.jpg` through `photo_06.jpg`. Try **Solids** or **Stripes** to see how the selected group affects the recommendation. Compare detections against each photo to spot missed balls, incorrect labels, or misplaced pockets.
+6. Repeat with the other [test photos](test_images), `photo_01.jpg` and `photo_03.jpg` through `photo_06.jpg`. On the results page, switch to **Solids** or **Stripes** and click **Update group** to see how the recommendation changes without uploading the photo again. Compare detections against each photo to spot missed balls, incorrect labels, or misplaced pockets.
 
 ## Sample data
 

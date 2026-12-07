@@ -63,6 +63,22 @@ class FlaskWorkflowTests(unittest.TestCase):
             self.assertEqual(edited["setup"], setup)
             self.assertEqual(edited["balls"]["balls"][0]["color_label"], "manual label")
 
+            with patch.object(app, "recommend_with_setup", wraps=recommend_with_setup) as recommend:
+                for group in ("solids", "stripes", "open"):
+                    with self.subTest(group=group):
+                        response = client.post(f"/edit_group/{run_id}", data={"group": group})
+                        self.assertEqual(response.status_code, 200)
+                        self.assertIn(f'value="{group}" selected'.encode(), response.data)
+                        switched = app._load_state(run_id)
+                        self.assertEqual(switched["group"], group)
+                        self.assertEqual(switched["balls"], edited["balls"])
+                        self.assertEqual(switched["setup"], setup)
+                        self.assertEqual(recommend.call_args.args[3], group)
+
+            response = client.post(f"/edit_group/{run_id}", data={"group": "invalid"})
+            self.assertEqual(response.status_code, 400)
+            self.assertEqual(app._load_state(run_id), switched)
+
             response = client.post(f"/edit_table/{run_id}", data={"action": "reset"})
             self.assertEqual(response.status_code, 200)
             reset = app._load_state(run_id)

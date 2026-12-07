@@ -38,7 +38,7 @@ import json
 import math
 import time
 import traceback
-from flask import Flask, request, render_template_string, send_from_directory
+from flask import Flask, abort, request, render_template_string, send_from_directory
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from detect_table import detect_table  # noqa: E402
@@ -245,7 +245,6 @@ PAGE = """
         <form class="inline-form" action="/edit_balls/{{ result.run_id }}" method="post" onsubmit="event.stopPropagation();">
           <input type="hidden" name="action" value="remove">
           <input type="hidden" name="ball_id" value="{{ b.id }}">
-          <input type="hidden" name="group" value="{{ result.group }}">
           <button type="submit" title="Remove this ball">&times;</button>
         </form>
       </div>
@@ -261,7 +260,6 @@ PAGE = """
         <form class="row-form" action="/edit_balls/{{ result.run_id }}" method="post">
           <input type="hidden" name="action" value="update">
           <input type="hidden" name="ball_id" value="{{ b.id }}">
-          <input type="hidden" name="group" value="{{ result.group }}">
           <td>
             <select name="kind_guess">
               <option value="cue" {{ 'selected' if b.kind_guess == 'cue' }}>cue ball</option>
@@ -283,7 +281,6 @@ PAGE = """
     <h3>Add a ball</h3>
     <form action="/edit_balls/{{ result.run_id }}" method="post">
       <input type="hidden" name="action" value="add">
-      <input type="hidden" name="group" value="{{ result.group }}">
       x: <input type="number" id="new_x" name="x" required>
       y: <input type="number" id="new_y" name="y" required>
       r: <input type="number" name="r" value="25" required>
@@ -300,7 +297,16 @@ PAGE = """
   </div>
 
   <div class="card {{ 'pass' if result.recommendation and result.recommendation.shot else 'warn' }}">
-    <h2>Recommended shot (group: {{ result.group }})</h2>
+    <h2 id="recommendation">Recommended shot</h2>
+    <form action="{{ url_for('edit_group', run_id=result.run_id) }}#recommendation" method="post">
+      <label for="result-group">Your group</label>
+      <select id="result-group" name="group">
+        <option value="open" {{ 'selected' if result.group == 'open' }}>Open (not yet determined)</option>
+        <option value="solids" {{ 'selected' if result.group == 'solids' }}>Solids</option>
+        <option value="stripes" {{ 'selected' if result.group == 'stripes' }}>Stripes</option>
+      </select>
+      <button type="submit">Update group</button>
+    </form>
     {% if result.recommendation and result.recommendation.shot %}
     <img src="/result_file/{{ result.run_id }}/shot_overlay.png?v={{ result.version }}"
          alt="Shot overlay: arrow from cue ball to target ball, and to the pocket it's aimed at">
@@ -372,7 +378,7 @@ SHOT_OVERLAY_FILENAME = "shot_overlay.png"
 
 def _recompute_recommendation(run_id, table_result, balls, group, photo_filename, setup=None):
     """
-    Shared by /analyze and /edit_balls -- re-running this after every manual
+    Shared by initial analysis and result edits -- re-running this after every manual
     ball edit (not just at initial detection time) is the whole point of
     letting someone correct the detector by hand: a manually added/removed/
     relabeled ball should immediately change the recommended shot, not just
@@ -574,12 +580,21 @@ def edit_table(run_id):
     return _refresh_run(run_id, state)
 
 
+@app.route("/edit_group/<run_id>", methods=["POST"])
+def edit_group(run_id):
+    group = request.form.get("group")
+    if group not in ("open", "solids", "stripes"):
+        abort(400, description="Select Open, Solids, or Stripes.")
+    state = _load_state(run_id)
+    state["group"] = group
+    return _refresh_run(run_id, state)
+
+
 @app.route("/edit_balls/<run_id>", methods=["POST"])
 def edit_balls(run_id):
     state = _load_state(run_id)
     table_result = state["table"]
     balls = state["balls"].setdefault("balls", [])
-    group = request.form.get("group", state.get("group", "open"))
     action = request.form.get("action")
 
     if action == "remove":
@@ -631,7 +646,6 @@ def edit_balls(run_id):
                     )
 
     state["balls"]["ball_count"] = len(balls)
-    state["group"] = group
     return _refresh_run(run_id, state)
 
 
